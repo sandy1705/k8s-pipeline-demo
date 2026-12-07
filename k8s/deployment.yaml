@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pipeline-demo
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: pipeline-demo
+  template:
+    metadata:
+      labels:
+        app: pipeline-demo
+    spec:
+      containers:
+      - name: web
+        image: santoshraghuwanshi8/pipeline-demo:initial
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 80
+          initialDelaySeconds: 3
+          periodSeconds: 5
