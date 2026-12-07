@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: web
-        image: santoshraghuwanshi8/pipeline-demo:initial
+        image: santoshraghuwanshi8/pipeline-demo:0a6ab9e
         ports:
         - containerPort: 80
         readinessProbe:
