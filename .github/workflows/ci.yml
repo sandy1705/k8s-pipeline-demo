@@ -15,10 +15,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout (manual, repo uses SHA-256)
+      - name: Checkout (manual clone, repo uses SHA-256)
         run: |
           git clone --branch main https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git .
-          git checkout ${GITHUB_SHA}
+          git log --oneline -1
 
       - name: Set image tag
         id: vars
